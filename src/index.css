@@ -1,0 +1,391 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    /* Final Approved Theme: Chocolate Brown, Terracotta, Warm Ivory & Golden Beige */
+    --color-dark-chocolate: #3B1F14;
+    --color-coffee-brown: #512B1B;
+    --color-terracotta: #8B3E18;
+    --color-golden-beige: #F6CF91;
+    --color-champagne-gold: #E8B66B;
+    --color-warm-ivory: #FFF9F2;
+    --color-soft-beige: #F3E5D5;
+    --color-text-dark: #321B15;
+    --color-text-secondary: #76665D;
+    --color-border-bronze: #B98A63;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #FFF9F2;
+    color: #321B15;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-color: #FFF9F2;
+    color: #321B15;
+  }
+}
+
+.font-serif-display {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+/* Custom scrollbar matching brown & gold palette */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F3E5D5;
+}
+::-webkit-scrollbar-thumb {
+  background: #512B1B;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #8B3E18;
+}
+
+/* Glass & elevation utilities */
+.glass-ivory-nav {
+  background: rgba(255, 249, 242, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* About Us Gallery CSS Grid */
+.about-gallery-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 640px) {
+  .about-gallery-grid {
+    grid-template-columns: 1.2fr 0.9fr;
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    height: 440px;
+  }
+}
+
+/* =========================================================================
+   CINEMATIC ANIMATION SYSTEM (GPU-Accelerated, Zero-Dependency, Lightweight)
+   ========================================================================= */
+
+@keyframes cinematicFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cinematicFadeDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-24px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cinematicFadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes slideInFromRight {
+  0% {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideOutToLeft {
+  0% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes gentleBreathe {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.4;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 0.65;
+  }
+}
+
+@keyframes heroGlowPulse {
+  0%, 100% {
+    box-shadow: 0 10px 25px -5px rgba(246, 207, 145, 0.3);
+  }
+  50% {
+    box-shadow: 0 16px 36px -4px rgba(246, 207, 145, 0.55);
+  }
+}
+
+@keyframes modalPopIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.95) translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Celebration Carousel 3s progress bar animation */
+@keyframes carouselProgress3s {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
+.animate-carousel-3s {
+  animation: carouselProgress3s 3s linear forwards;
+}
+
+/* Slower, smoother celebration slide-in from right to left */
+@keyframes celebrationSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateX(54px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-celebration-slide {
+  animation: celebrationSlideIn 1.1s cubic-bezier(0.25, 1, 0.35, 1) both;
+}
+
+.animate-cinematic-fade-up {
+  animation: cinematicFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-cinematic-fade-down {
+  animation: cinematicFadeDown 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-cinematic-fade-in {
+  animation: cinematicFadeIn 0.6s ease-out both;
+}
+
+/* Subtle, smooth downward navbar entrance on page load */
+@keyframes navbarEntrance {
+  0% {
+    opacity: 0;
+    transform: translateY(-18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-navbar-entrance {
+  animation: navbarEntrance 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Smooth zoom-out image reveal for hostel building photograph */
+@keyframes heroImageReveal {
+  0% {
+    opacity: 0;
+    transform: scale(1.04) translateY(32px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-hero-image-reveal {
+  animation: heroImageReveal 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-gentle-float {
+  animation: gentleFloat 7s ease-in-out infinite;
+}
+
+.animate-gentle-breathe {
+  animation: gentleBreathe 8s ease-in-out infinite;
+}
+
+.animate-hero-glow {
+  animation: heroGlowPulse 4s ease-in-out infinite;
+}
+
+.animate-modal-pop {
+  animation: modalPopIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Page Route Transition (500-700ms) */
+.page-transition-enter {
+  animation: cinematicFadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* =========================================================================
+   PREMIUM SCROLL-TRIGGERED REVEAL SYSTEM (Bi-Directional, Slower, GPU)
+   ========================================================================= */
+
+/* Default Reveal Elements (1100-1200ms) */
+.reveal-init {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 1.15s cubic-bezier(0.16, 1, 0.28, 1), transform 1.15s cubic-bezier(0.16, 1, 0.28, 1);
+  will-change: opacity, transform;
+}
+
+/* Main Hero Headings (1200-1500ms, visible 36px upward movement) */
+.reveal-hero-heading,
+.reveal-init.reveal-hero-heading {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity 1.35s cubic-bezier(0.16, 1, 0.28, 1), transform 1.35s cubic-bezier(0.16, 1, 0.28, 1);
+  will-change: opacity, transform;
+}
+
+/* Section Headings (1000-1300ms, visible 32px upward movement) */
+.reveal-heading,
+.reveal-init.reveal-heading {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 1.2s cubic-bezier(0.16, 1, 0.28, 1), transform 1.2s cubic-bezier(0.16, 1, 0.28, 1);
+  will-change: opacity, transform;
+}
+
+/* Paragraphs & Subtitles (1000-1200ms, visible 26px upward movement) */
+.reveal-paragraph,
+.reveal-init.reveal-paragraph {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 1.1s cubic-bezier(0.16, 1, 0.28, 1), transform 1.1s cubic-bezier(0.16, 1, 0.28, 1);
+  will-change: opacity, transform;
+}
+
+/* Room, Food & Facility Cards (1000-1300ms, prominent 36px upward movement) */
+.reveal-card,
+.reveal-init.reveal-card {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity 1.15s cubic-bezier(0.16, 1, 0.28, 1), transform 1.15s cubic-bezier(0.16, 1, 0.28, 1);
+  will-change: opacity, transform;
+}
+
+/* Large Images (1400-1800ms, gentle scale transition from 1.04 to 1.0 with 32px offset) */
+.reveal-image,
+.reveal-init.reveal-image {
+  opacity: 0;
+  transform: translateY(32px) scale(1.04);
+  transition: opacity 1.6s cubic-bezier(0.16, 1, 0.28, 1), transform 1.6s cubic-bezier(0.16, 1, 0.28, 1);
+  will-change: opacity, transform;
+}
+
+/* Active State for all reveal elements - settled smoothly and stably */
+.reveal-active,
+.reveal-init.reveal-active,
+.reveal-hero-heading.reveal-active,
+.reveal-heading.reveal-active,
+.reveal-paragraph.reveal-active,
+.reveal-card.reveal-active,
+.reveal-image.reveal-active {
+  opacity: 1 !important;
+  transform: translateY(0) scale(1) !important;
+}
+
+/* Better Stagger Timing (150-220ms intervals) */
+.stagger-1 { transition-delay: 170ms; }
+.stagger-2 { transition-delay: 340ms; }
+.stagger-3 { transition-delay: 510ms; }
+.stagger-4 { transition-delay: 680ms; }
+.stagger-5 { transition-delay: 850ms; }
+.stagger-6 { transition-delay: 1020ms; }
+.stagger-7 { transition-delay: 1190ms; }
+.stagger-8 { transition-delay: 1360ms; }
+
+/* Interactive button feedback (300-450ms) */
+.btn-interactive {
+  transition: all 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn-interactive:hover {
+  transform: translateY(-2px);
+}
+.btn-interactive:active {
+  transform: scale(0.98) translateY(0);
+}
+
+/* Card lift feedback */
+.card-lift {
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.45s ease;
+}
+.card-lift:hover {
+  transform: translateY(-5px);
+}
+
+/* Reduced Motion Override for Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal-init {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .animate-carousel-3s,
+  .animate-celebration-slide,
+  .animate-navbar-entrance,
+  .animate-hero-image-reveal {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .btn-interactive:hover,
+  .btn-interactive:active,
+  .card-lift:hover {
+    transform: none !important;
+  }
+}
