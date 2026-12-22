@@ -10,8 +10,6 @@ const iconMap = {
 };
 
 export default function BenefitsSection() {
-  const whatsappGeneralUrl = `https://wa.me/${hostelConfig.contact.whatsappNumber}?text=Hi%2C%20I%20would%20like%20to%20enquire%20about%20staying%20at%20RK%20Women's%20Hostel%2C%20Poonamallee.`;
-
   return (
     <section id="benefits" className="py-16 sm:py-24 bg-[#512B1B] text-[#FFF9F2] relative overflow-hidden border-b border-[#3B1F14]">
       
@@ -37,15 +35,16 @@ export default function BenefitsSection() {
             </p>
 
             <div data-reveal className="reveal-init stagger-4 pt-2">
-              <a
-                href={whatsappGeneralUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full text-xs sm:text-sm font-bold text-[#321B15] bg-[#F6CF91] hover:bg-[#E8B66B] shadow-lg shadow-[#F6CF91]/20 btn-interactive cursor-pointer"
+              <button
+                type="button"
+                disabled
+                aria-disabled="true"
+                title="Demo contact number – WhatsApp disabled"
+                className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full text-xs sm:text-sm font-bold text-[#321B15] bg-[#F6CF91] shadow-lg shadow-[#F6CF91]/20 opacity-60 cursor-not-allowed"
               >
                 <span>Enquire Now</span>
                 <ArrowRight className="w-4 h-4 text-[#321B15]" />
-              </a>
+              </button>
             </div>
           </div>
 

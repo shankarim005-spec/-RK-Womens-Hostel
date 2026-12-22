@@ -11,8 +11,6 @@ import roomWardrobeImg from '../assets/about-room-wardrobe.jpg';
 import roomStudyImg from '../assets/about-room-study.png';
 
 export default function AboutSection() {
-  const whatsappUrl = `https://wa.me/${hostelConfig.contact.whatsappNumber}?text=Hi%2C%20I%20would%20like%20to%20enquire%20about%20staying%20at%20RK%20Women's%20Hostel%2C%20Poonamallee.`;
-
   return (
     <section id="about" className="py-16 sm:py-24 bg-[#FFF9F2] relative overflow-hidden border-b border-[#E8D2BC]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -104,31 +102,34 @@ export default function AboutSection() {
             <div data-reveal className="reveal-init stagger-6 pt-2 flex flex-wrap items-center gap-4">
               
               {/* For Room Enquiries Pill */}
-              <a 
-                href="tel:+917094043339"
-                className="inline-flex items-center gap-3.5 px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-[#F7EBDD] border border-[#E8D2BC] hover:border-[#8B3E18] shadow-xs hover:shadow-sm btn-interactive group cursor-pointer select-none"
-                title="Call +91 70940 43339 for Room Enquiries"
-                aria-label="Call +91 70940 43339 for Room Enquiries"
+              <button
+                type="button"
+                disabled
+                aria-disabled="true"
+                className="inline-flex items-center gap-3.5 px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-[#F7EBDD] border border-[#E8D2BC] shadow-xs opacity-60 cursor-not-allowed select-none"
+                title={`Demo number (${hostelConfig.contact.phoneDisplay}) – calling disabled`}
+                aria-label={`For Room Enquiries: ${hostelConfig.contact.phoneDisplay} (calling disabled)`}
               >
-                <div className="w-10 h-10 rounded-full bg-[#8B3E18] text-[#FFF9F2] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-300">
+                <div className="w-10 h-10 rounded-full bg-[#8B3E18] text-[#FFF9F2] flex items-center justify-center shrink-0">
                   <Phone className="w-4 h-4 fill-current stroke-none" />
                 </div>
                 <div className="text-left leading-tight pr-1.5">
                   <div className="text-xs sm:text-sm font-bold text-[#321B15]">For Room Enquiries</div>
-                  <div className="text-xs sm:text-sm font-bold text-[#8B3E18] mt-0.5 tracking-wide">+91 70940 43339</div>
+                  <div className="text-xs sm:text-sm font-bold text-[#8B3E18] mt-0.5 tracking-wide">{hostelConfig.contact.phoneDisplay}</div>
                 </div>
-              </a>
+              </button>
 
               {/* WhatsApp Enquiry Pill */}
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full text-xs sm:text-sm font-bold text-[#321B15] bg-[#F6CF91] hover:bg-[#E8B66B] shadow-md shadow-[#F6CF91]/25 hover:shadow-lg hover:shadow-[#F6CF91]/35 btn-interactive cursor-pointer"
+              <button
+                type="button"
+                disabled
+                aria-disabled="true"
+                title="Demo contact number – WhatsApp disabled"
+                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full text-xs sm:text-sm font-bold text-[#321B15] bg-[#F6CF91] shadow-md shadow-[#F6CF91]/25 opacity-60 cursor-not-allowed"
               >
                 <MessageCircle className="w-4 h-4 fill-current stroke-none" />
                 <span>WhatsApp Enquiry</span>
-              </a>
+              </button>
 
             </div>
 

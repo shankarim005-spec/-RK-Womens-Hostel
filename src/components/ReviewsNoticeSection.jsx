@@ -8,8 +8,6 @@ import {
 } from 'lucide-react';
 
 export default function ReviewsNoticeSection() {
-  const whatsappUrl = `https://wa.me/${hostelConfig.contact.whatsappNumber}?text=Hi%2C%20I%20would%20like%20to%20plan%20a%20visit%20to%20RK%20Women's%20Hostel%20in%20Poonamallee.`;
-
   return (
     <section className="pt-6 sm:pt-8 lg:pt-10 pb-14 sm:pb-18 bg-[#FFF9F2] border-b border-[#EADBCE]">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -60,23 +58,27 @@ export default function ReviewsNoticeSection() {
 
             {/* Action buttons */}
             <div className="pt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full text-xs font-bold text-[#321B15] bg-[#F6CF91] hover:bg-[#E8B66B] shadow-md shadow-[#F6CF91]/20 transition-all cursor-pointer"
+              <button
+                type="button"
+                disabled
+                aria-disabled="true"
+                title="Demo contact number – WhatsApp disabled"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full text-xs font-bold text-[#321B15] bg-[#F6CF91] shadow-md shadow-[#F6CF91]/20 opacity-60 cursor-not-allowed"
               >
                 <MessageSquare className="w-4 h-4 text-[#321B15]" />
                 <span>Schedule a Campus Walkthrough</span>
-              </a>
+              </button>
 
-              <a
-                href={`tel:${hostelConfig.contact.phoneCallable}`}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-xs font-bold text-[#321B15] bg-[#FFF9F2] hover:bg-[#EADBCE] border border-[#B98A63]/50 transition-colors"
+              <button
+                type="button"
+                disabled
+                aria-disabled="true"
+                title="Demo contact number – calling disabled"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-xs font-bold text-[#321B15] bg-[#FFF9F2] border border-[#B98A63]/50 opacity-60 cursor-not-allowed"
               >
                 <PhoneCall className="w-4 h-4 text-[#8B3E18]" />
                 <span>Call Owner ({hostelConfig.contact.phoneDisplay.split('/')[0].trim()})</span>
-              </a>
+              </button>
             </div>
 
           </div>

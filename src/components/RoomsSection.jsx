@@ -139,9 +139,6 @@ export default function RoomsSection() {
           /* 4 Room Cards Responsive Grid: 1 on mobile, 2 on medium, 4 on desktop */
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
             {rooms.map((room, idx) => {
-              const whatsappPrefill = room.whatsappPrefill || 
-                `Hi, I would like to enquire about ${room.title || `Room ${room.room_number}`} at RK Women's Hostel, Poonamallee.`;
-              const encodedWhatsapp = `https://wa.me/${hostelConfig.contact.whatsappNumber}?text=${encodeURIComponent(whatsappPrefill)}`;
               const staggerClass = `stagger-${(idx % 4) + 1}`;
               
               return (
@@ -253,23 +250,27 @@ export default function RoomsSection() {
 
                   {/* Bottom Action Buttons: Deep Brown WhatsApp & Ivory/Bronze Call Now */}
                   <div className="p-5 sm:p-6 pt-0 grid grid-cols-2 gap-2">
-                    <a
-                      href={encodedWhatsapp}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl text-xs font-bold text-[#FFF9F2] bg-[#512B1B] hover:bg-[#3B1F14] btn-interactive shadow-xs"
+                    <button
+                      type="button"
+                      disabled
+                      aria-disabled="true"
+                      title="Demo contact number – WhatsApp disabled"
+                      className="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl text-xs font-bold text-[#FFF9F2] bg-[#512B1B] shadow-xs opacity-60 cursor-not-allowed"
                     >
                       <MessageCircle className="w-3.5 h-3.5 fill-current stroke-none text-[#F6CF91]" />
                       <span className="truncate">Enquire</span>
-                    </a>
+                    </button>
 
-                    <a
-                      href={`tel:${hostelConfig.contact.phoneCallable}`}
-                      className="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl text-xs font-bold text-[#321B15] bg-[#F3E5D5] hover:bg-[#EADBCE] border border-[#B98A63]/40 btn-interactive shadow-xs"
+                    <button
+                      type="button"
+                      disabled
+                      aria-disabled="true"
+                      title="Demo contact number – calling disabled"
+                      className="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl text-xs font-bold text-[#321B15] bg-[#F3E5D5] border border-[#B98A63]/40 shadow-xs opacity-60 cursor-not-allowed"
                     >
                       <Phone className="w-3.5 h-3.5 text-[#8B3E18]" />
                       <span>Call Now</span>
-                    </a>
+                    </button>
                   </div>
 
                 </div>

@@ -42,23 +42,27 @@ export default function Footer() {
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-3">
-            <a
-              href={`tel:${hostelConfig.contact.phoneCallable}`}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/15 text-xs font-semibold text-[#FFF9F2] border border-[#B98A63]/40 transition-colors"
+            <button
+              type="button"
+              disabled
+              aria-disabled="true"
+              title="Demo contact number – calling disabled"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/10 text-xs font-semibold text-[#FFF9F2] border border-[#B98A63]/40 opacity-60 cursor-not-allowed"
             >
               <Phone className="w-3.5 h-3.5 text-[#F6CF91]" />
               <span>{hostelConfig.contact.phoneDisplay.split('/')[0].trim()}</span>
-            </a>
+            </button>
 
-            <a
-              href={`https://wa.me/${hostelConfig.contact.whatsappNumber}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#F6CF91] hover:bg-[#E8B66B] text-xs font-bold text-[#321B15] transition-colors"
+            <button
+              type="button"
+              disabled
+              aria-disabled="true"
+              title="Demo contact number – WhatsApp disabled"
+              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#F6CF91] text-xs font-bold text-[#321B15] opacity-60 cursor-not-allowed"
             >
               <MessageCircle className="w-3.5 h-3.5 fill-current stroke-none" />
               <span>WhatsApp Us</span>
-            </a>
+            </button>
           </div>
         </div>
       </div>
@@ -146,7 +150,7 @@ export default function Footer() {
               </div>
               <div className="flex items-start gap-2.5">
                 <MessageCircle className="w-4 h-4 text-[#F6CF91] shrink-0 mt-0.5" />
-                <span>WhatsApp: +{hostelConfig.contact.whatsappNumber}</span>
+                <span>WhatsApp: {hostelConfig.contact.phoneDisplay}</span>
               </div>
               <div className="flex items-start gap-2.5">
                 <Mail className="w-4 h-4 text-[#F6CF91] shrink-0 mt-0.5" />

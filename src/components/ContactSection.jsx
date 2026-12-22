@@ -21,34 +21,7 @@ export default function ContactSection() {
 
   const handleSendWhatsApp = (e) => {
     e.preventDefault();
-    if (!formData.name.trim()) {
-      alert('Please enter your name.');
-      return;
-    }
-    if (!formData.phone.trim()) {
-      alert('Please enter your mobile number.');
-      return;
-    }
-
-    let messageText = `Hi RK Women's Hostel,\n\nI would like to enquire about accommodation:\n`;
-    messageText += `• Name: ${formData.name.trim()}\n`;
-    messageText += `• Mobile: ${formData.phone.trim()}\n`;
-    if (formData.roomType) {
-      messageText += `• Room Type: ${formData.roomType}\n`;
-    }
-    if (formData.moveInDate) {
-      messageText += `• Expected Move-in: ${formData.moveInDate}\n`;
-    }
-    if (formData.message.trim()) {
-      messageText += `• Message: ${formData.message.trim()}\n`;
-    }
-    messageText += `\nPlease let me know the availability and visit schedule. Thank you!`;
-
-    const whatsappUrl = `https://wa.me/${hostelConfig.contact.whatsappNumber}?text=${encodeURIComponent(messageText)}`;
-    window.open(whatsappUrl, '_blank');
   };
-
-  const directWhatsAppUrl = `https://wa.me/${hostelConfig.contact.whatsappNumber}?text=${encodeURIComponent("Hi, I would like to enquire about room availability at RK Women's Hostel, Poonamallee.")}`;
 
   return (
     <section id="contact" className="py-14 sm:py-20 bg-[#FAF1E6] border-b border-[#EADBCE]">
@@ -107,13 +80,16 @@ export default function ContactSection() {
                     </div>
                   </div>
 
-                  <a 
-                    href={`tel:${hostelConfig.contact.phoneCallable}`}
-                    className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#512B1B] hover:bg-[#3B1F14] text-[#FFF9F2] text-xs font-bold transition-colors shadow-xs shrink-0 self-start sm:self-auto cursor-pointer"
+                  <button
+                    type="button"
+                    disabled
+                    aria-disabled="true"
+                    title="Demo contact number – calling disabled"
+                    className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#512B1B] text-[#FFF9F2] text-xs font-bold shadow-xs shrink-0 self-start sm:self-auto opacity-60 cursor-not-allowed"
                   >
                     <Phone className="w-3.5 h-3.5 fill-current stroke-none text-[#FFF9F2]" />
                     <span>Call Now</span>
-                  </a>
+                  </button>
                 </div>
 
                 {/* 2. WhatsApp */}
@@ -132,15 +108,16 @@ export default function ContactSection() {
                     </div>
                   </div>
 
-                  <a 
-                    href={directWhatsAppUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#00A859] hover:bg-[#008f4c] text-white text-xs font-bold transition-colors shadow-xs shrink-0 self-start sm:self-auto cursor-pointer"
+                  <button
+                    type="button"
+                    disabled
+                    aria-disabled="true"
+                    title="Demo contact number – WhatsApp disabled"
+                    className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#00A859] text-white text-xs font-bold shadow-xs shrink-0 self-start sm:self-auto opacity-60 cursor-not-allowed"
                   >
                     <MessageCircle className="w-3.5 h-3.5 fill-current stroke-none text-white" />
                     <span>Chat on WhatsApp</span>
-                  </a>
+                  </button>
                 </div>
 
                 {/* 3. Hostel Address */}
@@ -292,7 +269,10 @@ export default function ContactSection() {
                 <div className="pt-2">
                   <button 
                     type="submit"
-                    className="w-full py-3.5 px-6 rounded-2xl bg-[#512B1B] hover:bg-[#3B1F14] text-[#FFF9F2] font-bold text-xs sm:text-sm flex items-center justify-center gap-2.5 shadow-md shadow-[#512B1B]/20 btn-interactive cursor-pointer"
+                    disabled
+                    aria-disabled="true"
+                    title="Demo contact number – WhatsApp enquiry disabled"
+                    className="w-full py-3.5 px-6 rounded-2xl bg-[#512B1B] text-[#FFF9F2] font-bold text-xs sm:text-sm flex items-center justify-center gap-2.5 shadow-md shadow-[#512B1B]/20 opacity-60 cursor-not-allowed"
                   >
                     <MessageCircle className="w-4 h-4 fill-current stroke-none text-[#F6CF91]" />
                     <span>Send Enquiry via WhatsApp</span>

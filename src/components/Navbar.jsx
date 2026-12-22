@@ -71,8 +71,6 @@ export default function Navbar({ onNavigate }) {
     }
   };
 
-  const whatsappGeneralUrl = `https://wa.me/${hostelConfig.contact.whatsappNumber}?text=Hi%2C%20I%20would%20like%20to%20enquire%20about%20accommodation%20at%20RK%20Women's%20Hostel%2C%20Poonamallee.`;
-
   return (
     <>
       {/* Sticky Hotel-Style Navbar in Warm Ivory */}
@@ -138,30 +136,32 @@ export default function Navbar({ onNavigate }) {
             })}
           </nav>
 
-          {/* Right Action: Deep Brown WhatsApp Pill Button (Always fully visible inside viewport) */}
+          {/* Right Action: Deep Brown WhatsApp Pill Button (Disabled for demo number) */}
           <div className="hidden sm:flex items-center shrink-0">
-            <a
-              href={whatsappGeneralUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-3.5 sm:px-4 lg:px-4.5 xl:px-5 py-2 lg:py-2.5 text-xs xl:text-sm font-semibold text-[#FFF9F2] bg-[#512B1B] hover:bg-[#3B1F14] rounded-full shadow-md shadow-[#512B1B]/20 btn-interactive transition-all duration-200 cursor-pointer whitespace-nowrap shrink-0"
+            <button
+              type="button"
+              disabled
+              aria-disabled="true"
+              title="Demo contact number – WhatsApp disabled"
+              className="inline-flex items-center gap-2 px-3.5 sm:px-4 lg:px-4.5 xl:px-5 py-2 lg:py-2.5 text-xs xl:text-sm font-semibold text-[#FFF9F2] bg-[#512B1B] rounded-full shadow-md shadow-[#512B1B]/20 whitespace-nowrap shrink-0 opacity-60 cursor-not-allowed"
             >
               <MessageCircle className="w-3.5 h-3.5 xl:w-4 xl:h-4 fill-current stroke-none text-[#F6CF91]" />
               <span>WhatsApp Enquiry</span>
-            </a>
+            </button>
           </div>
 
           {/* Mobile Menu Hamburger Button */}
           <div className="flex items-center gap-2 lg:hidden shrink-0">
-            <a
-              href={whatsappGeneralUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="sm:hidden p-2 text-[#FFF9F2] bg-[#512B1B] rounded-full hover:bg-[#3B1F14]"
-              aria-label="WhatsApp Enquiry"
+            <button
+              type="button"
+              disabled
+              aria-disabled="true"
+              title="Demo contact number – WhatsApp disabled"
+              className="sm:hidden p-2 text-[#FFF9F2] bg-[#512B1B] rounded-full opacity-60 cursor-not-allowed"
+              aria-label="WhatsApp Enquiry (disabled)"
             >
               <MessageCircle className="w-4 h-4 fill-current stroke-none text-[#F6CF91]" />
-            </a>
+            </button>
 
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -226,22 +226,26 @@ export default function Navbar({ onNavigate }) {
 
             {/* Bottom Actions inside drawer */}
             <div className="pt-6 border-t border-[#EADBCE] space-y-3">
-              <a
-                href={whatsappGeneralUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-full text-xs font-bold text-[#FFF9F2] bg-[#512B1B] hover:bg-[#3B1F14] shadow-sm btn-interactive"
+              <button
+                type="button"
+                disabled
+                aria-disabled="true"
+                title="Demo contact number – WhatsApp disabled"
+                className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-full text-xs font-bold text-[#FFF9F2] bg-[#512B1B] shadow-sm opacity-60 cursor-not-allowed"
               >
                 <MessageCircle className="w-4 h-4 fill-current stroke-none" />
                 <span>WhatsApp Enquiry</span>
-              </a>
+              </button>
 
-              <a
-                href={`tel:${hostelConfig.contact.phoneCallable}`}
-                className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-full text-xs font-semibold text-[#321B15] bg-[#F3E5D5] hover:bg-[#EADBCE] border border-[#B98A63]/30 btn-interactive"
+              <button
+                type="button"
+                disabled
+                aria-disabled="true"
+                title="Demo contact number – calling disabled"
+                className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-full text-xs font-semibold text-[#321B15] bg-[#F3E5D5] border border-[#B98A63]/30 opacity-60 cursor-not-allowed"
               >
                 <span>Call {hostelConfig.contact.phoneDisplay.split('/')[0].trim()}</span>
-              </a>
+              </button>
             </div>
           </div>
         </div>
