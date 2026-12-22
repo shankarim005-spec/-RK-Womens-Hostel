@@ -24,19 +24,23 @@
 
 ## 📸 Screenshots
 
-Place your screenshots in `docs/screenshots/` using the filenames below:
-
-| Home | Rooms |
+| Home | About Us |
 | :---: | :---: |
-| ![Home](docs/screenshots/home.png) | ![Rooms](docs/screenshots/rooms.png) |
+| ![Home](public/assets/Screenshots/Homepage.png) | ![About Us](public/assets/Screenshots/Aboutus.png) |
 
-| Food Menu | Gallery |
+| Rooms | Food & Menu |
 | :---: | :---: |
-| ![Food Menu](docs/screenshots/food-menu.png) | ![Gallery](docs/screenshots/gallery.png) |
+| ![Rooms](public/assets/Screenshots/Rooms.png) | ![Food and Menu](public/assets/Screenshots/Food&menu.png) |
 
-| Management Dashboard |
+| Facilities | Celebrations |
+| :---: | :---: |
+| ![Facilities](public/assets/Screenshots/Facilities.png) | ![Celebrations](public/assets/Screenshots/Celebrations.png) |
+
+| Contact |
 | :---: |
-| ![Management Dashboard](docs/screenshots/management-dashboard.png) |
+| ![Contact](public/assets/Screenshots/Contact.png) |
+
+> *No Management Dashboard screenshot is present in `public/assets/Screenshots/` yet; it can be added here later.*
 
 ---
 
